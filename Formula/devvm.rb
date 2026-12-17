@@ -1,7 +1,8 @@
-# The formula for the devvmhq/homebrew-tap repo. scripts/release.sh fills in each platform's
-# @URL_<OS>_<ARCH>@ and @SHA256_<OS>_<ARCH>@ from the release's SHA256SUMS, and writes the result to
-# dist/devvm.rb. It installs the release's binary, which SHA256SUMS.minisig signs. Homebrew reads the
-# version from the URLs (devvm-<version>-<os>-<arch>.tar.gz).
+# The formulas for the devvmhq/homebrew-tap repo: devvm, a release's, and devvm-rc, the newest
+# prerelease's or release's. scripts/release.sh fills in @CLASS@ and @CONFLICTS@ for each formula, and
+# each platform's @URL_<OS>_<ARCH>@ and @SHA256_<OS>_<ARCH>@ from the release's SHA256SUMS, and writes the
+# result to dist/devvm.rb or dist/devvm-rc.rb. It installs the release's binary, which SHA256SUMS.minisig
+# signs. Homebrew reads the version from the URLs (devvm-<version>-<os>-<arch>.tar.gz).
 class Devvm < Formula
   desc "Isolated Lima VM per project folder, with shared read-only toolchains"
   homepage "https://github.com/devvmhq/devvm"
@@ -11,25 +12,27 @@ class Devvm < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/devvmhq/devvm/releases/download/v0.1.0/devvm-0.1.0-darwin-arm64.tar.gz"
-      sha256 "8a1ac86fa25b7d72399a5fa08b0baf5fac71dd5a0ddd8985d7be0a75c908a855"
+      url "https://github.com/devvmhq/devvm/releases/download/v0.2.1/devvm-0.2.1-darwin-arm64.tar.gz"
+      sha256 "187813d68499ffc8fd52744eb360c960fccfdae9d804588db491c2030db5b9eb"
     end
     on_intel do
-      url "https://github.com/devvmhq/devvm/releases/download/v0.1.0/devvm-0.1.0-darwin-amd64.tar.gz"
-      sha256 "02bca134c16b0595d7a593b5eaa135fd6de0ccf1e1c3edd04c04a14cac609526"
+      url "https://github.com/devvmhq/devvm/releases/download/v0.2.1/devvm-0.2.1-darwin-amd64.tar.gz"
+      sha256 "d69dd7f55b899d9a384d77614a4b04fe5313be97939f0b8b8f865339f167b957"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/devvmhq/devvm/releases/download/v0.1.0/devvm-0.1.0-linux-arm64.tar.gz"
-      sha256 "7f5c4c5c43b2d9a24bc2c394b54d31659ad1782ff0067e5a46fd918883c41440"
+      url "https://github.com/devvmhq/devvm/releases/download/v0.2.1/devvm-0.2.1-linux-arm64.tar.gz"
+      sha256 "add79f76485f990f5a03060dde8c41357aa148a7dd346170555d62da14dc6d88"
     end
     on_intel do
-      url "https://github.com/devvmhq/devvm/releases/download/v0.1.0/devvm-0.1.0-linux-amd64.tar.gz"
-      sha256 "fc939a651614917404766c8bf1c7f64aed8c136605e133e0602c55101a82284c"
+      url "https://github.com/devvmhq/devvm/releases/download/v0.2.1/devvm-0.2.1-linux-amd64.tar.gz"
+      sha256 "f97497a089ffae9a19a1e8e3a5c25292fa46d45f3cdef14b03638f3cdcb389f2"
     end
   end
+
+  conflicts_with "devvmhq/tap/devvm-rc", because: "both install the devvm binary"
 
   def install
     bin.install "devvm"
