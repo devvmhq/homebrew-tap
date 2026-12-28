@@ -12,23 +12,23 @@ class DevvmRc < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/devvmhq/devvm/releases/download/v0.2.1/devvm-0.2.1-darwin-arm64.tar.gz"
-      sha256 "187813d68499ffc8fd52744eb360c960fccfdae9d804588db491c2030db5b9eb"
+      url "https://github.com/devvmhq/devvm/releases/download/v0.2.2/devvm-0.2.2-darwin-arm64.tar.gz"
+      sha256 "d162562d98c078803a816112544162f291f972f024ddc81e99c1062977b3a36c"
     end
     on_intel do
-      url "https://github.com/devvmhq/devvm/releases/download/v0.2.1/devvm-0.2.1-darwin-amd64.tar.gz"
-      sha256 "d69dd7f55b899d9a384d77614a4b04fe5313be97939f0b8b8f865339f167b957"
+      url "https://github.com/devvmhq/devvm/releases/download/v0.2.2/devvm-0.2.2-darwin-amd64.tar.gz"
+      sha256 "5d35d17250fec877089ab3d5c88927626c7e91471e158657d48ed91bc84b1695"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/devvmhq/devvm/releases/download/v0.2.1/devvm-0.2.1-linux-arm64.tar.gz"
-      sha256 "add79f76485f990f5a03060dde8c41357aa148a7dd346170555d62da14dc6d88"
+      url "https://github.com/devvmhq/devvm/releases/download/v0.2.2/devvm-0.2.2-linux-arm64.tar.gz"
+      sha256 "0d4ba6b40e7c5dbe6c1e0bb9028d6fe19a445f8c3801de38aa39c342f2f83261"
     end
     on_intel do
-      url "https://github.com/devvmhq/devvm/releases/download/v0.2.1/devvm-0.2.1-linux-amd64.tar.gz"
-      sha256 "f97497a089ffae9a19a1e8e3a5c25292fa46d45f3cdef14b03638f3cdcb389f2"
+      url "https://github.com/devvmhq/devvm/releases/download/v0.2.2/devvm-0.2.2-linux-amd64.tar.gz"
+      sha256 "6a8a859ef8b093d95792b6459cadfe29cc451a00e22f36f2ad5aba70e613c7db"
     end
   end
 
